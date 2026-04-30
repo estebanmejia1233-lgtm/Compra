@@ -1,0 +1,462 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║                    ✅ PROYECTO COMPRAS SYSTEM - COMPLETADO ✅                 ║
+║                                                                                ║
+║                    Sistema de Gestión de Compras con Facturación              ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+📍 UBICACIÓN DEL PROYECTO
+═══════════════════════════════════════════════════════════════════════════════
+
+c:\Users\castr\Desktop\Tacos (4)\ComprasSystem\
+
+
+📦 ESTRUCTURA CREADA
+═══════════════════════════════════════════════════════════════════════════════
+
+ComprasSystem/
+├── 📄 pom.xml                          ✅ Configuración Maven
+├── 📄 .gitignore                       ✅ Archivos a ignorar
+│
+├── 📂 src/main/java/com/universidad/compras/
+│   ├── ComprasSystemApplication.java   ✅ Clase principal
+│   │
+│   ├── config/
+│   │   └── SecurityConfig.java         ✅ Seguridad y CORS
+│   │
+│   ├── model/                          ✅ 5 Entidades JPA
+│   │   ├── Cliente.java
+│   │   ├── Producto.java
+│   │   ├── Encabezado.java
+│   │   ├── DetalleEncabezado.java
+│   │   └── Usuario.java
+│   │
+│   ├── repository/                     ✅ 5 Repositorios JPA
+│   │   ├── ClienteRepository.java
+│   │   ├── ProductoRepository.java
+│   │   ├── EncabezadoRepository.java
+│   │   ├── DetalleEncabezadoRepository.java
+│   │   └── UsuarioRepository.java
+│   │
+│   ├── service/                        ✅ 3 Servicios de Negocio
+│   │   ├── CompraService.java          ⭐ Principal
+│   │   ├── ProductoService.java
+│   │   └── ClienteService.java
+│   │
+│   ├── controller/                     ✅ 3 Controladores REST
+│   │   ├── CompraController.java
+│   │   ├── ProductoController.java
+│   │   └── ClienteController.java
+│   │
+│   └── dto/                            ✅ 6 DTOs
+│       ├── CompraRequestDTO.java
+│       ├── CompraResponseDTO.java
+│       ├── ClienteDTO.java
+│       ├── ProductoDTO.java
+│       ├── AuthRequestDTO.java
+│       └── AuthResponseDTO.java
+│
+├── 📂 src/main/resources/
+│   ├── application.properties           ✅ Configuración
+│   └── init-data.sql                    ✅ Datos iniciales
+│
+├── 📄 README.md                         ✅ Documentación completa
+├── 📄 QUICKSTART.md                     ✅ Guía rápida
+├── 📄 RESUMEN_EJECUTIVO.md              ✅ Resumen del proyecto
+├── 📄 ARCHITECTURE.md                   ✅ Arquitectura técnica
+├── 📄 FRONTEND_GUIDE.md                 ✅ Guía React + Tailwind
+└── 📄 COMANDOS_UTILES.md                ✅ Comandos y referencias
+
+
+✅ ENTIDADES CREADAS (5)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. CLIENTE
+   ├─ id (PK)
+   ├─ nombre (String, 100 caracteres)
+   ├─ apellido (String, 100 caracteres)
+   ├─ correo (String, UNIQUE)
+   ├─ fecha_registro (LocalDateTime)
+   └─ activo (Boolean)
+
+2. PRODUCTO
+   ├─ id (PK)
+   ├─ nombre (String)
+   ├─ descripcion (String)
+   ├─ valor_unitario (BigDecimal)
+   ├─ stock (Integer)
+   └─ activo (Boolean)
+
+3. ENCABEZADO (Factura)
+   ├─ id (PK)
+   ├─ id_cliente (FK → Cliente)
+   ├─ fecha (LocalDateTime)
+   ├─ subtotal (BigDecimal)
+   ├─ descuento_total (BigDecimal)
+   ├─ iva (BigDecimal)
+   ├─ total (BigDecimal)
+   └─ estado (PENDIENTE, PROCESADO, CANCELADO)
+
+4. DETALLE_ENCABEZADO
+   ├─ id (PK)
+   ├─ id_encabezado (FK → Encabezado)
+   ├─ id_producto (FK → Producto)
+   ├─ cantidad (Integer)
+   ├─ valor (BigDecimal)
+   └─ descuento (BigDecimal)
+
+5. USUARIO
+   ├─ id (PK)
+   ├─ username (String, UNIQUE)
+   ├─ password (String, BCrypt)
+   ├─ correo (String, UNIQUE)
+   ├─ nombre_completo (String)
+   ├─ rol (USER, ADMIN)
+   ├─ activo (Boolean)
+   ├─ fecha_creacion (LocalDateTime)
+   └─ ultimo_acceso (LocalDateTime)
+
+
+✅ FUNCIONALIDADES IMPLEMENTADAS
+═══════════════════════════════════════════════════════════════════════════════
+
+GESTIÓN DE PRODUCTOS
+─────────────────────────────────────────────────────────────────────────────
+✅ Listar todos los productos
+✅ Filtrar productos activos
+✅ Filtrar productos con stock disponible
+✅ Crear producto
+✅ Actualizar producto
+✅ Eliminar producto (lógico)
+
+GESTIÓN DE CLIENTES
+─────────────────────────────────────────────────────────────────────────────
+✅ Listar todos los clientes
+✅ Obtener cliente por ID
+✅ Obtener cliente por correo
+✅ Crear cliente
+✅ Actualizar cliente
+✅ Eliminar cliente (lógico)
+
+SISTEMA DE COMPRAS ⭐ PRINCIPAL
+─────────────────────────────────────────────────────────────────────────────
+✅ Crear nueva compra (encabezado)
+✅ Agregar productos a compra
+   └─ Validar stock disponible
+   └─ Descontar automáticamente del stock
+   └─ Aplicar descuentos (porcentaje o fijo)
+✅ Eliminar productos de compra
+   └─ Restaurar stock automáticamente
+✅ Procesar/confirmar compra
+   └─ Calcular automáticamente:
+      ├─ Subtotal
+      ├─ Descuentos
+      ├─ IVA (19%)
+      └─ Total
+✅ Obtener compra con detalles
+✅ Obtener historial de compras por cliente
+✅ Cancelar compra
+   └─ Restaurar stock de todos los productos
+✅ Filtrar compras por rango de fechas
+
+SEGURIDAD Y CONFIGURACIÓN
+─────────────────────────────────────────────────────────────────────────────
+✅ Spring Security configurado
+✅ CORS habilitado para frontend
+✅ JWT listo para implementar
+✅ BCrypt para encriptación de contraseñas
+✅ Validaciones de entrada
+✅ Manejo de excepciones
+✅ Logging de operaciones
+
+
+✅ REPOSITORIOS IMPLEMENTADOS (5)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ClienteRepository
+   ├─ findByCorreo(String)
+   └─ findByNombreAndApellido(String, String)
+
+2. ProductoRepository
+   ├─ findByNombre(String)
+   ├─ findByActivoTrue()
+   └─ findByStockGreaterThan(Integer)
+
+3. EncabezadoRepository
+   ├─ findByCliente(Cliente)
+   ├─ findByEstado(String)
+   ├─ findByFechaBetween(LocalDateTime, LocalDateTime)
+   └─ findByClienteAndEstado(Cliente, String)
+
+4. DetalleEncabezadoRepository
+   └─ findByEncabezado(Encabezado)
+
+5. UsuarioRepository
+   ├─ findByUsername(String)
+   ├─ findByCorreo(String)
+   ├─ existsByUsername(String)
+   └─ existsByCorreo(String)
+
+
+✅ SERVICIOS IMPLEMENTADOS (3)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. CompraService ⭐ Principal
+   ├─ crearEncabezado(Long idCliente)
+   ├─ agregarProductoACompra(Long, Long, Integer, BigDecimal)
+   ├─ eliminarProductoDeCompra(Long)
+   ├─ calcularTotales(Long)
+   ├─ procesarCompra(Long)
+   ├─ obtenerComprasPorCliente(Long)
+   ├─ obtenerCompra(Long)
+   ├─ cancelarCompra(Long)
+   └─ obtenerComprasPorFecha(LocalDateTime, LocalDateTime)
+
+2. ProductoService
+   ├─ crearProducto(Producto)
+   ├─ actualizarProducto(Long, Producto)
+   ├─ obtenerProductosActivos()
+   ├─ obtenerProducto(Long)
+   ├─ obtenerProductosConStock()
+   ├─ eliminarProducto(Long)
+   └─ obtenerTodosProductos()
+
+3. ClienteService
+   ├─ crearCliente(Cliente)
+   ├─ actualizarCliente(Long, Cliente)
+   ├─ obtenerCliente(Long)
+   ├─ obtenerClientePorCorreo(String)
+   ├─ obtenerTodosClientes()
+   └─ eliminarCliente(Long)
+
+
+✅ CONTROLADORES REST (3)
+═══════════════════════════════════════════════════════════════════════════════
+
+Endpoints: GET, POST, PUT, DELETE
+URLs: http://localhost:8080/api/
+
+1. /compras
+   ├─ POST   /crear
+   ├─ POST   /{id}/agregar-producto
+   ├─ DELETE /{id}/producto/{detailId}
+   ├─ POST   /{id}/procesar
+   ├─ GET    /{id}
+   ├─ GET    /cliente/{idCliente}
+   ├─ POST   /{id}/cancelar
+   └─ GET    /por-fecha
+
+2. /productos
+   ├─ GET    /
+   ├─ GET    /activos
+   ├─ GET    /con-stock
+   ├─ GET    /{id}
+   ├─ POST   /
+   ├─ PUT    /{id}
+   └─ DELETE /{id}
+
+3. /clientes
+   ├─ GET    /
+   ├─ GET    /{id}
+   ├─ GET    /correo/{correo}
+   ├─ POST   /
+   ├─ PUT    /{id}
+   └─ DELETE /{id}
+
+
+✅ EXTENSIONES VS CODE INSTALADAS
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend Development
+  ✅ Extension Pack for Java
+  ✅ Spring Boot Dashboard
+  ✅ Spring Initializr Java Support
+  ✅ Maven for Java
+
+Database
+  ✅ SQL Server (mssql)
+
+Frontend Development
+  ✅ Tailwind CSS IntelliSense
+  ✅ TypeScript Vue Plugin
+  ✅ ESLint
+  ✅ Prettier - Code formatter
+
+Utilities
+  ✅ GitLens
+  ✅ Dev Containers
+  ✅ Makefile Tools
+  ✅ Live Server
+
+
+📊 DEPENDENCIAS MAVEN
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Spring Boot 3.1.5
+✅ Spring Data JPA
+✅ Spring Security
+✅ PostgreSQL Driver 42.6.0
+✅ JWT (JJWT 0.12.3)
+✅ Lombok
+✅ Validation API
+✅ Dev Tools
+
+
+🧮 CÁLCULOS AUTOMÁTICOS IMPLEMENTADOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Subtotal = Σ(Cantidad_i × Valor_Unitario_i)
+          Para cada detalle de compra
+
+Descuento Total = Σ(Descuento_i)
+                 Suma de todos los descuentos aplicados
+
+Base Imponible = Subtotal - Descuento Total
+
+IVA = Base Imponible × 0.19
+     (Impuesto a Valor Agregado 19% - Estándar Colombia)
+
+TOTAL = Base Imponible + IVA
+
+Descuento por Item = Porcentaje × (Cantidad × Valor_Unitario) / 100
+
+
+🔄 FLUJO DE COMPRA IMPLEMENTADO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. CREAR COMPRA
+   └─ POST /api/compras/crear?idCliente=1
+   └─ Crea Encabezado con estado PENDIENTE
+   └─ Retorna ID para agregar productos
+
+2. AGREGAR PRODUCTOS
+   └─ POST /api/compras/{id}/agregar-producto
+   └─ Validar: Stock >= Cantidad
+   └─ Descontar: Stock = Stock - Cantidad (automático)
+   └─ Crear: DetalleEncabezado
+   └─ Retorna compra actualizada
+
+3. OPCIÓN: ELIMINAR PRODUCTO
+   └─ DELETE /api/compras/{id}/producto/{detailId}
+   └─ Restaurar: Stock = Stock + Cantidad (automático)
+   └─ Eliminar: DetalleEncabezado
+   └─ Retorna compra actualizada
+
+4. PROCESAR COMPRA
+   └─ POST /api/compras/{id}/procesar
+   └─ Calcular: Subtotal, Descuentos, IVA, Total (automático)
+   └─ Cambiar estado: PENDIENTE → PROCESADO
+   └─ Generar: Factura completa
+
+5. OPCIÓN: CANCELAR COMPRA
+   └─ POST /api/compras/{id}/cancelar
+   └─ Restaurar: Stock de todos los productos
+   └─ Cambiar estado: CANCELADO
+   └─ Registro histórico conservado
+
+
+📝 DOCUMENTACIÓN INCLUIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ README.md
+   └─ Documentación completa del proyecto
+   └─ Requisitos, instalación, API
+
+✅ QUICKSTART.md
+   └─ Guía rápida de 5 minutos
+   └─ Configuración inicial
+   └─ Casos de uso principales
+
+✅ RESUMEN_EJECUTIVO.md
+   └─ Overview del proyecto
+   └─ Estado de desarrollo
+   └─ Tecnologías utilizadas
+   └─ Checklist de entrega
+
+✅ ARCHITECTURE.md
+   └─ Arquitectura técnica
+   └─ Estructura de carpetas
+   └─ Diagrama de capas
+
+✅ FRONTEND_GUIDE.md
+   └─ Guía para desarrollo con React
+   └─ Stack recomendado
+   └─ Componentes principales
+   └─ Ejemplos de código
+
+✅ COMANDOS_UTILES.md
+   └─ Comandos Maven
+   └─ Comandos PostgreSQL
+   └─ Ejemplos cURL
+   └─ Debugging y troubleshooting
+
+✅ init-data.sql
+   └─ Script de datos iniciales
+   └─ 10 productos de ejemplo
+   └─ 5 clientes de ejemplo
+   └─ 3 usuarios de prueba
+
+
+🎯 PRÓXIMOS PASOS
+═══════════════════════════════════════════════════════════════════════════════
+
+FASE 2 - FRONTEND REACT
+1. Crear proyecto React con Vite
+2. Instalar Tailwind CSS
+3. Crear componentes principales:
+   ├─ Sidebar (Navegación)
+   ├─ Dashboard (Estadísticas)
+   ├─ Gestión de Productos
+   ├─ Gestión de Clientes
+   ├─ Carrito de Compra
+   └─ Vista de Facturas
+4. Integrar API REST con Axios
+5. Implementar autenticación con JWT
+
+Ver: FRONTEND_GUIDE.md para detalles
+
+
+⚡ INICIO RÁPIDO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Crear BD: CREATE DATABASE compras_db;
+2. Actualizar: application.properties
+3. Ejecutar: mvn spring-boot:run
+4. Probar: GET http://localhost:8080/api/productos
+5. Crear frontend (próximo paso)
+
+
+✅ VALIDACIONES IMPLEMENTADAS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Correo única en clientes
+✓ Usuario única en autenticación
+✓ Stock no puede ser negativo
+✓ Cantidad mínima en compras: 1
+✓ Valor unitario debe ser positivo
+✓ Validación de email con @
+✓ Campos requeridos no vacíos
+✓ Transacciones atómicas
+✓ Rollback automático en errores
+
+
+📞 INFORMACIÓN DE CONTACTO
+═══════════════════════════════════════════════════════════════════════════════
+
+Proyecto: Sistema de Gestión de Compras con Facturación
+Versión: 1.0.0
+Estado: ✅ BACKEND COMPLETO
+Fecha: Abril 2026
+Ubicación: c:\Users\castr\Desktop\Tacos (4)\ComprasSystem\
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                        ✅ ¡PROYECTO LISTO PARA USAR! ✅
+
+                    Backend completamente funcional y documentado
+                          Listo para desarrollo frontend
+
+═══════════════════════════════════════════════════════════════════════════════
